@@ -1,6 +1,33 @@
-# Homebrew Tap for StrokeMouse
+# Licoy Homebrew Tap
 
-Install [StrokeMouse](https://strokemouse.com/) with Homebrew:
+Homebrew casks maintained by Licoy.
+
+## Codex Runway
+
+Install [Codex Runway](https://github.com/Licoy/codex-runway):
+
+```bash
+brew install --cask licoy/tap/codex-runway
+```
+
+Upgrade through Homebrew:
+
+```bash
+brew upgrade --cask --greedy codex-runway
+```
+
+Uninstall the app while keeping its data, or add `--zap` to remove Codex Runway data under `~/.codex-runway` as well:
+
+```bash
+brew uninstall --cask codex-runway
+brew uninstall --cask --zap codex-runway
+```
+
+Codex Runway is ad-hoc signed and not notarized. On first launch, macOS may require approval in **System Settings → Privacy & Security**.
+
+## StrokeMouse
+
+Install [StrokeMouse](https://strokemouse.com/):
 
 ```bash
 brew install --cask licoy/tap/strokemouse
