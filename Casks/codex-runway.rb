@@ -5,8 +5,7 @@ cask "codex-runway" do
   sha256 arm:   "3d518faac082ad97fdccca6301253ef0d9d0a40d2d846e55632a009d8ae52310",
          intel: "abb52496365c4b03c0502c35e81884da3466ada0d8f4bedf38a8f8f0865a2cbf"
 
-  url "https://github.com/Licoy/codex-runway/releases/download/v#{version}/CodexRunway-macos-#{arch}.dmg",
-      verified: "github.com/Licoy/codex-runway/"
+  url "https://github.com/Licoy/codex-runway/releases/download/v#{version}/CodexRunway-macos-#{arch}.dmg"
   name "Codex Runway"
   desc "Track Codex and Grok quota, usage, and accounts from the menu bar"
   homepage "https://github.com/Licoy/codex-runway"

@@ -5,8 +5,7 @@ cask "strokemouse" do
   sha256 arm:   "c9f567cd66950be4390751f859c96d0ed22b37d8fcf20002a4b1282a70dd2984",
          intel: "e79b54090b95314ac223d3316a45770b7daea6476127b159b7891971b1a011cb"
 
-  url "https://github.com/Licoy/StrokeMouse/releases/download/v#{version}/StrokeMouse-macos-#{arch}.dmg",
-      verified: "github.com/Licoy/StrokeMouse/"
+  url "https://github.com/Licoy/StrokeMouse/releases/download/v#{version}/StrokeMouse-macos-#{arch}.dmg"
   name "StrokeMouse"
   desc "Customise mouse and trackpad gestures"
   homepage "https://strokemouse.com/"
