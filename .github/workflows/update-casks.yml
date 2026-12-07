@@ -1,0 +1,102 @@
+name: Update Casks
+
+on:
+  schedule:
+    # Check upstream GitHub Releases every 4 hours (offset from top of hour).
+    - cron: "17 */4 * * *"
+  workflow_dispatch:
+    inputs:
+      cask:
+        description: "Optional cask token to check (leave empty to check all casks)"
+        required: false
+        default: ""
+        type: string
+      dry_run:
+        description: "Check upstream releases without committing or pushing"
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-casks
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Run updater unit tests
+        run: python3 -m unittest discover -s scripts -p 'test_*.py' -v
+
+      - name: Check upstream releases and update casks
+        id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+          INPUT_CASK: ${{ inputs.cask || '' }}
+          INPUT_DRY_RUN: ${{ inputs.dry_run || false }}
+        run: |
+          args=(--json-out "$RUNNER_TEMP/update-results.json")
+          if [[ -n "$INPUT_CASK" ]]; then
+            args+=(--cask "$INPUT_CASK")
+          fi
+          if [[ "$INPUT_DRY_RUN" == "true" ]]; then
+            args+=(--dry-run)
+          fi
+          status=0
+          python3 scripts/update-casks.py "${args[@]}" || status=$?
+          echo "exit_code=$status" >> "$GITHUB_OUTPUT"
+
+      - name: Validate casks and rename map
+        run: |
+          for file in Casks/*.rb; do
+            ruby -c "$file"
+          done
+          if [[ -f cask_renames.json ]]; then
+            python3 -m json.tool cask_renames.json >/dev/null
+          fi
+
+      - name: Commit and push updated casks
+        if: inputs.dry_run != true
+        run: |
+          results="$RUNNER_TEMP/update-results.json"
+          test -f "$results"
+          updated="$(jq -r '.[] | select(.status == "updated") | [.token, .new_version, .path] | @tsv' "$results")"
+          if [[ -z "$updated" ]]; then
+            echo "No cask updates to commit."
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          while IFS=$'\t' read -r token version path; do
+            [[ -n "$token" ]] || continue
+            git add -- "$path"
+            if ! git diff --cached --quiet -- "$path"; then
+              git commit -m "Bump ${token} to ${version}"
+            fi
+          done <<< "$updated"
+
+          if [[ -n "$(git status --porcelain)" ]]; then
+            echo "::error::Unexpected unstaged changes remaining after commit"
+            git status --short
+            exit 1
+          fi
+
+          git pull --rebase origin main
+          git push origin HEAD:main
+
+      - name: Fail if any cask check reported an error
+        if: steps.check.outputs.exit_code != '0'
+        run: |
+          echo "::error::One or more casks failed to check or update; see step logs and job summary."
+          exit 1

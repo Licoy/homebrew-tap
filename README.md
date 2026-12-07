@@ -1,6 +1,6 @@
 # Licoy Homebrew Tap
 
-Homebrew casks maintained by Licoy.
+Homebrew casks maintained by Licoy. Releases are checked automatically every 4 hours via GitHub Actions (`.github/workflows/update-casks.yml`).
 
 ## Huncrow
 
