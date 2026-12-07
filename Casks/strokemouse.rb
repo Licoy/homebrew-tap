@@ -1,9 +1,9 @@
 cask "strokemouse" do
   arch arm: "arm64", intel: "x86_64"
 
-  version "0.0.18"
-  sha256 arm:   "c9f567cd66950be4390751f859c96d0ed22b37d8fcf20002a4b1282a70dd2984",
-         intel: "e79b54090b95314ac223d3316a45770b7daea6476127b159b7891971b1a011cb"
+  version "0.0.42"
+  sha256 arm:   "7e4a33497047bce35b78b8b3c30628dbb892acefaeac168e160ddb7e45e9ddb6",
+         intel: "439b2d1d5d93026206dbfe1916c45fe105d95bcfc719984864290f8d4036564e"
 
   url "https://github.com/Licoy/StrokeMouse/releases/download/v#{version}/StrokeMouse-macos-#{arch}.dmg"
   name "StrokeMouse"
@@ -26,9 +26,4 @@ cask "strokemouse" do
     "~/Library/Application Support/StrokeMouse",
     "~/Library/Preferences/com.strokemouse.app.plist",
   ]
-
-  caveats <<~EOS
-    StrokeMouse is self-signed and not notarized. On first launch, macOS may
-    require approval in System Settings > Privacy & Security.
-  EOS
 end

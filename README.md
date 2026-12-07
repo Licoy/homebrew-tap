@@ -2,29 +2,6 @@
 
 Homebrew casks maintained by Licoy.
 
-## Codex Runway
-
-Install [Codex Runway](https://github.com/Licoy/codex-runway):
-
-```bash
-brew install --cask licoy/tap/codex-runway
-```
-
-Upgrade through Homebrew:
-
-```bash
-brew upgrade --cask --greedy codex-runway
-```
-
-Uninstall the app while keeping its data, or add `--zap` to remove Codex Runway data under `~/.codex-runway` as well:
-
-```bash
-brew uninstall --cask codex-runway
-brew uninstall --cask --zap codex-runway
-```
-
-Codex Runway is ad-hoc signed and not notarized. On first launch, macOS may require approval in **System Settings → Privacy & Security**.
-
 ## Huncrow
 
 Install [Huncrow](https://huncrow.com/) (also links the `huncrow` CLI into your Homebrew `bin` directory):
@@ -47,6 +24,29 @@ brew uninstall --cask --zap huncrow
 ```
 
 Huncrow requires macOS 13 (Ventura) or later, and its releases are signed with an Apple Developer ID and notarized.
+
+## Quosparr
+
+Install [Quosparr](https://quosparr.com/) (formerly Codex Runway; existing `codex-runway` installations migrate via `cask_renames.json`):
+
+```bash
+brew install --cask licoy/tap/quosparr
+```
+
+Upgrade through Homebrew:
+
+```bash
+brew upgrade --cask --greedy quosparr
+```
+
+Uninstall the app while keeping its data, or add `--zap` to remove Quosparr data under `~/.quosparr` as well:
+
+```bash
+brew uninstall --cask quosparr
+brew uninstall --cask --zap quosparr
+```
+
+Quosparr requires macOS 12 (Monterey) or later, and its releases are signed with an Apple Developer ID and notarized.
 
 ## StrokeMouse
 
@@ -74,4 +74,4 @@ Remove the app and its settings:
 brew uninstall --cask --zap strokemouse
 ```
 
-StrokeMouse is currently self-signed and not notarized. On first launch, macOS may require approval in **System Settings → Privacy & Security**.
+StrokeMouse requires macOS 14 (Sonoma) or later, and releases since `0.0.40` are signed with an Apple Developer ID and notarized.
