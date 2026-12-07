@@ -25,6 +25,29 @@ brew uninstall --cask --zap codex-runway
 
 Codex Runway is ad-hoc signed and not notarized. On first launch, macOS may require approval in **System Settings → Privacy & Security**.
 
+## Huncrow
+
+Install [Huncrow](https://huncrow.com/) (also links the `huncrow` CLI into your Homebrew `bin` directory):
+
+```bash
+brew install --cask licoy/tap/huncrow
+```
+
+Upgrade through Homebrew:
+
+```bash
+brew upgrade --cask --greedy huncrow
+```
+
+Uninstall the app while keeping its settings and state, or add `--zap` to remove Huncrow settings and caches as well:
+
+```bash
+brew uninstall --cask huncrow
+brew uninstall --cask --zap huncrow
+```
+
+Huncrow requires macOS 13 (Ventura) or later, and its releases are signed with an Apple Developer ID and notarized.
+
 ## StrokeMouse
 
 Install [StrokeMouse](https://strokemouse.com/):
