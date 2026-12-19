@@ -1,9 +1,9 @@
 cask "huncrow" do
   arch arm: "arm64", intel: "amd64"
 
-  version "0.10.2"
-  sha256 arm:   "215b3c8b201b3cb8107d847b5b87b063972f0f92b5c06fc7c3b6e06bf4119f02",
-         intel: "8a2764f1264ec901eef485d440fd5602dd757a402b7c1d8ade7c01633d0431cd"
+  version "0.11.0"
+  sha256 arm:   "afc49942353a76bbda7a6aa563dfa59082ea540cac819bafe30c80f4fdb5b038",
+         intel: "65f8df0011e5eaecbeab7be1984cba4adef3af1727784a98796d09991f429171"
 
   url "https://github.com/Licoy/huncrow/releases/download/v#{version}/huncrow-#{version}-#{arch}.dmg"
   name "Huncrow"
