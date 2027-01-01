@@ -1,9 +1,9 @@
 cask "quosparr" do
   arch arm: "arm64", intel: "x86_64"
 
-  version "1.13.9"
-  sha256 arm:   "5e1155b90b5ce5097de2c20eb5d28bf1fbbf6f8a16e9d085bb0d8e149b3b49a8",
-         intel: "cbd95c6c29d955344ddaebc5f19fc7a50e428612d93c531917b178b96f4bec57"
+  version "1.13.10"
+  sha256 arm:   "f24aa5a56d82168027992b186ae4667947321499c9c0d9be30a965a6e6691d34",
+         intel: "a0210b817d7460eb84b4eeba178a5f8ceba843f7e0d8c41d1a9c99f15bdb5c87"
 
   url "https://github.com/Licoy/Quosparr/releases/download/v#{version}/Quosparr-macos-#{arch}.dmg"
   name "Quosparr"
